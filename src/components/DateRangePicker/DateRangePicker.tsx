@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
-import { formatDateRange, MONTH_NAMES_UA, WEEKDAY_NAMES_SHORT_UA } from '../../models/dateUtils'
+import { formatDateRange, MONTH_NAMES_UA, WEEKDAY_NAMES_SHORT_UA } from '@/common/utils/dateUtils'
 import './DateRangePicker.css'
 
 interface DateRangePickerProps {

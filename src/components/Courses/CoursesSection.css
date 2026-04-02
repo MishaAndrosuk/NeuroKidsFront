@@ -49,7 +49,7 @@
 }
 
 .header-column:last-child {
-  width: 44px;
+  white-space: nowrap;
 }
 
 .courses-list {

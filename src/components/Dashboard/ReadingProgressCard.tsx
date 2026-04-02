@@ -1,9 +1,9 @@
 import { useState, useMemo } from 'react'
 import { Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Line, ComposedChart } from 'recharts'
 import DateRangePicker from '../DateRangePicker/DateRangePicker'
-import { readingMetrics, chartLegend } from '../../models/chartData'
-import { getCurrentMonthRange } from '../../models/dateUtils'
-import { generateChartData, generateMockChartData } from '../../models/chartDataGenerator'
+import { readingMetrics, chartLegend } from '@/models/chartData'
+import { getCurrentMonthRange } from '@/common/utils/dateUtils'
+import { generateChartData, generateMockChartData } from '@/common/utils/chartDataGenerator'
 import './ReadingProgressCard.css'
 
 export default function ReadingProgressCard() {

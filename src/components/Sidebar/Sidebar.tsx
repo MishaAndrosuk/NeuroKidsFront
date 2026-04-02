@@ -1,8 +1,21 @@
-import { ChevronDown } from 'lucide-react'
-import { navItems } from '../../models/navigation'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { navItems } from '@/routes'
+import { useAppSelector } from '@/redux/hooks'
+import { routes } from '@/routes'
 import './Sidebar.css'
 
 export default function Sidebar() {
+  const { user } = useAppSelector((state) => state.auth)
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const getInitials = () => {
+    if (!user) return 'NK'
+    const firstInitial = user.first_name?.charAt(0) || ''
+    const lastInitial = user.last_name?.charAt(0) || ''
+    return `${firstInitial}${lastInitial}`.toUpperCase()
+  }
+
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
@@ -17,7 +30,8 @@ export default function Sidebar() {
         {navItems.map((item) => (
           <button
             key={item.id}
-            className={`nav-item ${item.active ? 'active' : ''}`}
+            className={`nav-item ${location.pathname === item.route ? 'active' : ''}`}
+            onClick={() => navigate(item.route)}
           >
             <item.icon size={20} />
             <span>{item.label}</span>
@@ -25,12 +39,16 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      <div className="sidebar-profile">
-        <div className="profile-avatar">МА</div>
-        <div className="profile-info">
-          <p className="profile-name">Михайло Андрощук</p>
+      <div className="sidebar-profile-wrapper">
+        <div
+          className="sidebar-profile"
+          onClick={() => navigate(routes.PRIVATE.PROFILE)}
+        >
+          <div className="profile-avatar">{getInitials()}</div>
+          <div className="profile-info">
+            <p className="profile-name">{user?.full_name || 'Користувач'}</p>
+          </div>
         </div>
-        <ChevronDown size={16} className="profile-chevron" />
       </div>
     </aside>
   )
